@@ -1,0 +1,34 @@
+# Database
+darkmirror.db
+darkmirror.db-wal
+darkmirror.db-shm
+
+# SSH host key (sensitive — regenerated on first run)
+keys/
+
+# Quarantined malware files
+quarantine/*
+!quarantine/.gitkeep
+
+# Logs
+*.log
+*.log.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.env
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp

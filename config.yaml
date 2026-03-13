@@ -1,0 +1,74 @@
+server:
+  host: "0.0.0.0"
+  telnet_port: 2323   # dev mode (Windows) — use 23 on Linux with root
+  ssh_port: 2222      # dev mode (Windows) — use 22 on Linux with root
+  web_port: 8080
+  max_connections: 50
+
+honeypot:
+  # Device banner shown to connecting attackers
+  banner_telnet: |
+    BusyBox v1.22.1 (2014-05-01 19:23:05 EDT) built-in shell (ash)
+    Enter 'help' for a list of built-in commands.
+
+  banner_ssh: "SSH-2.0-OpenSSH_7.4p1 Ubuntu-10+deb9u7"
+  hostname: "router"
+  prompt: "root@router:~# "
+  device_info: "Netgear DGN2200v4 Wireless Router"
+  # Simulated IP of the device
+  device_ip: "192.168.1.1"
+  # Delay (seconds) before showing login prompt — mimics real device latency
+  login_delay: 0.5
+  # Max failed auth attempts before closing connection
+  max_auth_attempts: 5
+
+credentials:
+  # List of username/password pairs the honeypot will ACCEPT (attacker gets "in")
+  - username: "root"
+    password: "root"
+  - username: "admin"
+    password: "admin"
+  - username: "admin"
+    password: "1234"
+  - username: "admin"
+    password: "12345"
+  - username: "admin"
+    password: "password"
+  - username: "root"
+    password: "123456"
+  - username: "root"
+    password: "password"
+  - username: "root"
+    password: ""
+  - username: "user"
+    password: "user"
+  - username: "guest"
+    password: "guest"
+  - username: "support"
+    password: "support"
+  - username: "ubnt"
+    password: "ubnt"
+  - username: "supervisor"
+    password: "supervisor"
+  - username: "666666"
+    password: "666666"
+  - username: "888888"
+    password: "888888"
+
+database:
+  path: "darkmirror.db"
+
+quarantine:
+  path: "quarantine"
+  # File permissions for quarantined files (octal) — no execute
+  permissions: 0o440
+
+keys:
+  # SSH host key storage path
+  path: "keys/ssh_host_key"
+
+logging:
+  level: "INFO"
+  file: "darkmirror.log"
+  max_bytes: 10485760   # 10 MB
+  backup_count: 5
